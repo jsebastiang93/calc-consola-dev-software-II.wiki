@@ -8,7 +8,7 @@
 * El software debe tener la capacidad de prever errores por operaciones aritméticas que no tienen solución. Por ejemplo la división por cero (0).
 * El software debe permitir la ejecución continua sin necesidad de reiniciar.
 * El software debe incluir una opción para que el usuario pueda finalizar su ejecución de manera controlada.
-* El software no debe permitir operaciones con números negativos.
+* El software no debe permitir operaciones con números negativos. En caso contrario debe mostrar el mensaje: "Solo se permiten números positivos".
 ---
 
 ## *REQUERIMIENTOS NO FUNCIONALES*
