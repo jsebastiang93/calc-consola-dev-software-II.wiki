@@ -1,69 +1,71 @@
-## 1. Introducción
+# *Plan de Pruebas Unitarias*
 
-Este documento describe el plan de pruebas unitarias para la aplicación de calculadora en Python, que consta de dos módulos:
+## 1. Objetivo  
+Verificar el correcto funcionamiento de las funciones matemáticas (⁠ sumar ⁠, ⁠ restar ⁠, ⁠ multiplicar ⁠, ⁠ dividir ⁠), asegurando que:  
+•⁠  ⁠Solo acepten números positivos.  
+•⁠  ⁠Devuelvan los resultados correctos para casos válidos.  
+•⁠  ⁠Generen mensajes de advertencia cuando los valores ingresados no sean válidos.
 
-- **calculadora.py**: Gestiona la interfaz de usuario y la lógica de entrada/salida.
-- **operaciones.py**: Implementa las operaciones matemáticas básicas (suma, resta, multiplicación y división).
+## 2. Alcance  
+Las pruebas abarcan las siguientes funciones:  
+•⁠  ⁠⁠ sumar(a, b) ⁠  
+•⁠  ⁠⁠ restar(a, b) ⁠  
+•⁠  ⁠⁠ multiplicar(a, b) ⁠  
+•⁠  ⁠⁠ dividir(a, b) ⁠  
 
-El objetivo de estas pruebas es verificar que las funciones matemáticas funcionan correctamente y manejar adecuadamente los errores.
+Cada función se probará con valores normales, casos límite y entradas inválidas. 
 
----
+## 3. Casos de Prueba  
 
-## 2. Alcance
+### 3.1. Pruebas para ⁠ sumar(a, b) ⁠  
+| Caso | Entrada (a, b) | Salida Esperada |
+|----------|-------------------|----------------------|
+| Suma normal | (2, 3) | ⁠ 5 ⁠ |
+| Suma con cero | (0, 5) | ⁠ 5 ⁠ |
+| Suma con valores negativos | (-5, 3) | ⁠ "Advertencia: Solo se permiten números positivos." ⁠ |
+| Ambos números negativos | (-2, -3) | ⁠ "Advertencia: Solo se permiten números positivos." ⁠ |
 
-Las pruebas unitarias cubrirán:
+### 3.2. Pruebas para ⁠ restar(a, b) ⁠  
+| Caso | Entrada (a, b) | Salida Esperada |
+|----------|-------------------|----------------------|
+| Resta normal | (7, 4) | ⁠ 3 ⁠ |
+| Resta de dos números iguales | (5, 5) | ⁠ 0 ⁠ |
+| Primer número menor al segundo | (3, 7) | ⁠ "Advertencia: La resta no es posible ya que el primer número es menor al segundo número." ⁠ |
+| Resta con número negativo | (-3, -6) | ⁠ "Advertencia: Solo se permiten números positivos." ⁠ |
 
-- Operaciones matemáticas: Validar el correcto funcionamiento de `sumar()`, `restar()`, `multiplicar()` y `dividir()`.
-- Casos límite: Manejo de valores negativos, ceros y valores extremos.
-- Manejo de errores: Captura de excepciones (por ejemplo, división por cero).
+### 3.3. Pruebas para ⁠ multiplicar(a, b) ⁠  
+| Caso | Entrada (a, b) | Salida Esperada |
+|----------|-------------------|----------------------|
+| Multiplicación normal | (4, 3) | ⁠ 12 ⁠ |
+| Multiplicación por cero | (0, 7) | ⁠ 0 ⁠ |
+| Multiplicación con número negativo | (-4, 3) | ⁠ "Advertencia: Solo se permiten números positivos." ⁠ |
+| Ambos números negativos | (-2, -3) | ⁠ "Advertencia: Solo se permiten números positivos." ⁠ |
 
-> No se incluyen pruebas de interacción con el usuario (`input/output` en `calculadora.py`), ya que estas se probarían con pruebas funcionales o de integración.
+### 3.4. Pruebas para ⁠ dividir(a, b) ⁠  
+| Caso | Entrada (a, b) | Salida Esperada |
+|----------|-------------------|----------------------|
+| División normal | (10, 2) | ⁠ 5 ⁠ |
+| División con residuo | (7, 2) | ⁠ 3 ⁠ (división entera) |
+| División por cero | (10, 0) | ⁠ "Advertencia: No es posible dividir por cero (0)." ⁠ |
+| División con número negativo | (-10, 2) | ⁠ "Advertencia: Solo se permiten números positivos." ⁠ |
 
----
+## 4. Criterios de Aprobación  
+•⁠  ⁠⁠ Todas las pruebas deben ejecutarse sin errores.  
+•⁠  ⁠⁠ Los resultados deben coincidir exactamente con los valores esperados.  
+•⁠  ⁠⁠ Los mensajes de advertencia deben activarse correctamente para entradas no válidas.  
 
-## 3. Herramientas y Tecnologías
+## 5. Ejecución de Pruebas  
+Para ejecutar las pruebas, usar el siguiente comando en la terminal:  
+⁠ sh
+python -m unittest test_operaciones.py
+ ⁠
+Si todas las pruebas pasan correctamente, la salida debe ser similar a:  
 
-- **Lenguaje**: Python 3.x
-- **Framework de pruebas**: `unittest` (estándar en Python) o `pytest` (opcional para mayor flexibilidad).
+Ran 4 tests in X.XXXs
+OK
 
----
+Si alguna prueba falla, se mostrará un mensaje indicando cuál fue el error.  
 
-## 4. Casos de Prueba
-
-| ID   | Función        | Entrada    | Salida Esperada | Descripción                              |
-|------|----------------|------------|-----------------|------------------------------------------|
-| TC1  | `sumar()`      | 2, 3       | 5               | Suma de dos números positivos            |
-| TC2  | `sumar()`      | -5, 3      | -2              | Suma con número negativo                 |
-| TC3  | `restar()`     | 7, 4       | 3               | Resta de dos números positivos           |
-| TC4  | `restar()`     | -3, -6     | 3               | Resta con números negativos              |
-| TC5  | `multiplicar()`| 4, 3       | 12              | Multiplicación de números positivos      |
-| TC6  | `multiplicar()`| -4, 3      | -12             | Multiplicación con número negativo       |
-| TC7  | `multiplicar()`| 0, 7       | 0               | Multiplicación por cero                  |
-| TC8  | `dividir()`    | 10, 2      | 5               | División exacta                          |
-| TC9  | `dividir()`    | 7, 2       | 3               | División entera en Python                |
-| TC10 | `dividir()`    | 10, 0      | `ValueError`    | Manejo de error por división entre cero  |
-
----
-
-## 5. Ejecución de Pruebas
-
-1. Crear el archivo de pruebas: `test_operaciones.py`.
-2. Escribir pruebas unitarias con `unittest` o `pytest`.
-3. Ejecutar las pruebas con el comando:
-   - Para `unittest`:  
-     ```bash
-     python -m unittest test_operaciones.py
-     ```
-   - Para `pytest`:  
-     ```bash
-     pytest test_operaciones.py
-     ```
-4. Revisar los resultados y corregir errores si es necesario.
-
----
-
-## 6. Criterios de Aceptación
-
-- Todas las pruebas deben ejecutarse correctamente sin fallos.
-- Las funciones deben devolver los resultados esperados para cada caso de prueba.
-- Se debe manejar correctamente la división por cero lanzando una excepción.
+## 6. Observaciones Finales  
+•⁠  ⁠⁠ Se debe revisar el código si alguna prueba falla y corregir errores antes de continuar.  
+•⁠  ⁠⁠ Si se agregan nuevas funciones, este plan de pruebas debe actualizarse para incluirlas.  
