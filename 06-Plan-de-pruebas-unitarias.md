@@ -1,5 +1,3 @@
-# *Plan de Pruebas Unitarias*
-
 ## 1. Objetivo  
 Verificar el correcto funcionamiento de las funciones matemáticas (⁠ sumar ⁠, ⁠ restar ⁠, ⁠ multiplicar ⁠, ⁠ dividir ⁠), asegurando que:  
 •⁠  ⁠Solo acepten números positivos.  
