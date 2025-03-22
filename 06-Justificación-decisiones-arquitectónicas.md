@@ -20,7 +20,7 @@ La priorización de los atributos de **Eficiencia** y **Rendimiento** en el dise
 
 ---
 
-#### **2. Razones para Asignar Baja Prioridad a Otros Atributos**
+#### **2. Razones para asignar baja prioridad a otros atributos**
 
 ##### **Usabilidad (Prioridad Baja)**  
 - **Razón**: La interacción del usuario es mínima y se limita a una interfaz de línea de comandos (CLI).  
