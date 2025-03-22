@@ -1,3 +1,3 @@
-| Enlace del video con evidencias                                                       | Enlace de la presentación                                                                                                                                                       |
-|---------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| https://drive.google.com/file/d/1fy7WgsE482FglThzHSyS7TFMV22GcB5_/view?usp=drive_link | https://www.canva.com/design/DAGiUoA_W4Q/02czv8LGxOiq4TyqyHPZfA/view?utm_content=DAGiUoA_W4Q&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hb7f85d08b4 |
+| Enlace del video con evidencias                                                       |
+|---------------------------------------------------------------------------------------|
+| https://drive.google.com/file/d/1fy7WgsE482FglThzHSyS7TFMV22GcB5_/view?usp=sharing |
